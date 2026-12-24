@@ -118,9 +118,13 @@ export async function initializeDatabase(): Promise<void> {
       ['admin@johangjoopjoop.com']
     );
 
-    if (adminExists.rows.length === 0) {
+    const adminPassword = process.env.ADMIN_INITIAL_PASSWORD;
+
+    if (adminExists.rows.length === 0 && !adminPassword) {
+      console.warn('[WARN] ADMIN_INITIAL_PASSWORD가 없어 관리자 계정을 만들지 않습니다');
+    } else if (adminExists.rows.length === 0 && adminPassword) {
       const adminId = uuidv4();
-      const hashedPassword = await bcrypt.hash('admin123!@#', 10);
+      const hashedPassword = await bcrypt.hash(adminPassword, 10);
 
       await client.query(
         `INSERT INTO users (id, name, email, password_hash, provider, role, remaining_checks_today, last_check_date)
@@ -129,7 +133,6 @@ export async function initializeDatabase(): Promise<void> {
       );
       console.log('[SUCCESS] 관리자 계정 생성 완료');
       console.log('   이메일: admin@johangjoopjoop.com');
-      console.log('   비밀번호: admin123!@#');
     } else {
       console.log('ℹ️  관리자 계정이 이미 존재합니다');
     }

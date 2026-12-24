@@ -182,6 +182,9 @@ JWT_EXPIRES_IN=24h
 JWT_REFRESH_SECRET=your_jwt_refresh_secret
 JWT_REFRESH_EXPIRES_IN=7d
 
+# 관리자 계정 (첫 실행 때 한 번 사용)
+ADMIN_INITIAL_PASSWORD=your_admin_password
+
 # Gemini API (챗봇 보조 답변)
 GEMINI_API_KEY=your_gemini_api_key
 
@@ -217,9 +220,7 @@ npm run dev
 ### 4. 데이터베이스 초기화
 
 백엔드 서버 시작 시 자동으로 테이블이 생성됩니다.
-관리자 계정도 자동으로 생성됩니다:
-- 이메일: admin@johangjoopjoop.com
-- 비밀번호: admin1234!
+`ADMIN_INITIAL_PASSWORD`를 설정하면 관리자 계정(admin@johangjoopjoop.com)도 생성됩니다. 설정하지 않으면 만들지 않습니다.
 
 ---
 
