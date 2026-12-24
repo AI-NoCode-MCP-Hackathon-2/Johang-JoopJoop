@@ -322,9 +322,9 @@ const AdminDashboardPage: React.FC = () => {
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                 <Zap className="w-5 h-5 text-amber-500" />
-                Gemini API 사용량
+                AI API 사용량 (예시)
               </h3>
-              <span className="text-xs bg-amber-50 px-2 py-1 rounded text-amber-600 font-medium">실시간 모니터링</span>
+              <span className="text-xs bg-amber-50 px-2 py-1 rounded text-amber-600 font-medium">예시 데이터</span>
             </div>
 
             <div className="grid md:grid-cols-4 gap-4 mb-6">
@@ -356,7 +356,7 @@ const AdminDashboardPage: React.FC = () => {
                 <div>
                   <p className="text-sm font-bold text-amber-900 mb-1">API 상태</p>
                   <p className="text-xs text-amber-700 leading-relaxed">
-                    Gemini 2.0 Flash 모델을 사용 중입니다. 현재 API 상태는 정상이며, 평균 응답 속도는 {apiUsageMetrics.avgResponseTime}초입니다.
+                    화면 구성을 보여 주기 위한 예시 수치입니다. 평균 응답 속도는 {apiUsageMetrics.avgResponseTime}초입니다.
                     오늘 {apiUsageMetrics.geminiApiCallsToday}건의 분석이 처리되었으며, {apiUsageMetrics.geminiTokensToday.toLocaleString()} 토큰이 사용되었습니다.
                   </p>
                 </div>
@@ -506,7 +506,7 @@ const AdminDashboardPage: React.FC = () => {
 
         {/* Footer Notice */}
         <div className="text-center text-xs text-slate-400 mt-12 pt-8 border-t border-slate-200">
-          데이터는 MySQL 데이터베이스에서 실시간으로 불러옵니다. (Gemini API 및 GA4 메트릭은 예시 데이터입니다.)
+          데이터는 PostgreSQL 데이터베이스에서 불러옵니다. (AI API 및 GA4 메트릭은 예시 데이터입니다.)
         </div>
       </div>
     </section>

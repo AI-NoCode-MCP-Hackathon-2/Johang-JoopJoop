@@ -8,7 +8,7 @@ const HowItWorksSection: React.FC = () => {
     {
       icon: <UploadCloud className="w-6 h-6 text-white" />,
       title: "1. 계약서 업로드",
-      desc: "사진, PDF, 또는 텍스트로 계약서를 올려주세요.",
+      desc: "PDF 또는 TXT 파일로 계약서를 올려주세요.",
       color: "bg-slate-900"
     },
     {
@@ -20,7 +20,7 @@ const HowItWorksSection: React.FC = () => {
     {
       icon: <FileCheck2 className="w-6 h-6 text-white" />,
       title: "3. 리포트 확인",
-      desc: "쉬운 우리말 설명과 3줄 요약으로 내용을 파악하세요.",
+      desc: "쉬운 우리말 설명과 요약으로 내용을 파악하세요.",
       color: "bg-indigo-600"
     },
   ];
@@ -68,7 +68,7 @@ const HowItWorksSection: React.FC = () => {
               {/* Floating Badge */}
               <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-3 animate-bounce-slow">
                 <div className="bg-teal-100 text-teal-700 px-2 py-1 rounded text-xs font-bold">New</div>
-                <div className="text-sm font-bold text-slate-800">유사 판례 데이터 탑재 완료!</div>
+                <div className="text-sm font-bold text-slate-800">조항별 쉬운 해석 제공</div>
               </div>
             </div>
           </Reveal>

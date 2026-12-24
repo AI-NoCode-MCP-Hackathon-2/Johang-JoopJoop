@@ -98,7 +98,7 @@ const Loader: React.FC = () => {
           <div className="words">
             <span className="word">계약서 스캔</span>
             <span className="word">독소조항 탐지</span>
-            <span className="word">판례 데이터 대조</span>
+            <span className="word">쉬운 해석 작성</span>
             <span className="word">요약 리포트 생성</span>
             <span className="word">계약서 스캔</span>
           </div>

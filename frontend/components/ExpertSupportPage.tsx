@@ -60,10 +60,10 @@ const ExpertSupportPage: React.FC = () => {
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
               근로계약 관련 전문적인 상담이 필요하신가요?
               <br />
-              노무사·변호사 연결 서비스 및 공공기관 안내를 제공합니다.
+              상담할 수 있는 공공기관을 안내합니다.
             </p>
             <p className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2 mt-4 inline-block">
-              실제 상담 서비스는 별도 비용이 발생할 수 있습니다.
+              노무사·변호사 카드는 화면 예시이며 실제 인물이나 제휴가 아닙니다.
             </p>
           </div>
         </Reveal>
@@ -72,7 +72,7 @@ const ExpertSupportPage: React.FC = () => {
         <Reveal delay={100}>
           <div className="mb-20">
             <h2 className="text-3xl font-display font-bold text-slate-900 mb-8 text-center">
-              전문가 상담 서비스
+              전문가 상담 서비스 (예시)
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {experts.map((expert, idx) => (

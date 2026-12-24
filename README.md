@@ -30,21 +30,21 @@ AI 기반 근로계약서 사전 점검 서비스
 
 ### 1. 근로계약서 AI 분석
 - 계약서 파일(PDF, TXT) 업로드
-- PDF.js를 활용한 정확한 텍스트 추출
+- PDF.js를 활용한 텍스트 추출
 - Private Use Area(PUA) 문자 필터링으로 깨진 문자 방지
-- n8n 웹훅을 통한 Google Gemini AI 분석
-- 위험(RED), 주의(ORANGE), 양호(YELLOW) 3단계 분류
-- 근로기준법 위반 여부 자동 검출
+- n8n 웹훅을 통한 OpenAI GPT-4 Turbo 분석
+- 위험(RED), 주의(ORANGE), 확인 필요(YELLOW) 3단계 분류
+- 불리하거나 위험할 수 있는 조항 표시 (AI 의견이며 법률 자문이 아님)
 - 조항별 쉬운 해석 및 요약 제공
 
 ### 2. 텍스트 하이라이트 뷰어
 - 원본 계약서 텍스트에 위험도별 하이라이트 표시
-- 정규화된 텍스트 매칭으로 정확한 위치 표시
+- 정규화된 텍스트 매칭으로 위치 표시
 - 클릭 시 해당 조항의 상세 설명으로 이동
 - 반응형 높이로 긴 계약서도 편리하게 확인
 
 ### 3. 개인정보 보호
-- 이름, 주소, 전화번호, 이메일 자동 마스킹
+- 주소, 전화번호, 이메일, 성명란의 이름 자동 마스킹 (문장 속 이름은 남을 수 있음)
 - 주민등록번호 완전 마스킹
 - 금액 정보는 분석을 위해 유지
 - 마스킹된 텍스트는 데이터베이스에 저장되어 재사용 가능
@@ -81,20 +81,20 @@ AI 기반 근로계약서 사전 점검 서비스
 | Node.js | 18+ | 런타임 |
 | Express | 4.21 | 웹 프레임워크 |
 | TypeScript | 5.9 | 정적 타입 |
-| MySQL | 8.0 | 데이터베이스 |
+| PostgreSQL | - | 데이터베이스 |
 | JWT | 9.0 | 인증 토큰 |
 | bcrypt | 5.1 | 비밀번호 암호화 |
 
 ### AI/ML
 | 서비스 | 모델 | 용도 |
 |--------|------|------|
-| Google Gemini | gemini-2.0-flash-exp | 계약서 조항 분석 |
+| OpenAI | gpt-4-turbo | 계약서 조항 분석 (n8n에서 호출) |
 | n8n | Workflow Automation | AI 분석 파이프라인 |
+| Google Gemini | gemini-3-pro-preview | 챗봇 보조 답변 (문서 검색 답변이 부족할 때) |
 
 ### 인프라
 | 서비스 | 용도 |
 |--------|------|
-| Naver Cloud | MySQL 데이터베이스 호스팅 |
 | n8n Cloud | 웹훅 기반 AI 워크플로우 |
 | Render | 백엔드/프론트엔드 배포 (예정) |
 
@@ -127,7 +127,7 @@ AI 기반 근로계약서 사전 점검 서비스
 └── backend/                 # Express 백엔드
     └── src/
         ├── config/
-        │   ├── database.ts      # MySQL 연결 설정
+        │   ├── database.ts      # PostgreSQL 연결 설정
         │   └── initDB.ts        # 데이터베이스 초기화
         ├── models/              # 데이터베이스 모델
         │   ├── User.ts
@@ -155,7 +155,7 @@ AI 기반 근로계약서 사전 점검 서비스
 
 ### 사전 요구사항
 - Node.js 18.0 이상
-- MySQL 8.0
+- PostgreSQL
 - npm 또는 yarn
 - n8n 웹훅 URL (또는 자체 워크플로우 설정)
 
@@ -173,12 +173,8 @@ cd Johang-JoopJoop
 PORT=5001
 NODE_ENV=development
 
-# Database (Naver Cloud MySQL)
-DB_HOST=your_mysql_host
-DB_PORT=3306
-DB_USER=your_mysql_user
-DB_PASSWORD=your_mysql_password
-DB_NAME=johang_joopjoop_db
+# Database (PostgreSQL)
+DATABASE_URL=your_postgresql_connection_url
 
 # JWT
 JWT_SECRET=your_jwt_secret
@@ -186,7 +182,7 @@ JWT_EXPIRES_IN=24h
 JWT_REFRESH_SECRET=your_jwt_refresh_secret
 JWT_REFRESH_EXPIRES_IN=7d
 
-# Gemini API
+# Gemini API (챗봇 보조 답변)
 GEMINI_API_KEY=your_gemini_api_key
 
 # n8n Webhook
@@ -220,7 +216,7 @@ npm run dev
 
 ### 4. 데이터베이스 초기화
 
-백엔드 서버 시작 시 자동으로 데이터베이스와 테이블이 생성됩니다.
+백엔드 서버 시작 시 자동으로 테이블이 생성됩니다.
 관리자 계정도 자동으로 생성됩니다:
 - 이메일: admin@johangjoopjoop.com
 - 비밀번호: admin1234!
@@ -247,9 +243,9 @@ npm run dev
          │           │           │
          ▼           ▼           ▼
 ┌─────────────┐  ┌──────────┐  ┌────────────┐
-│  MySQL      │  │  n8n     │  │  Gemini AI │
-│  (Naver)    │  │  Webhook │  │  API       │
-│  - Users    │  │          │  └────────────┘
+│  PostgreSQL │  │  n8n     │  │  Gemini AI │
+│             │  │  Webhook │  │  (챗봇)    │
+│  - Users    │  │ (GPT-4T) │  └────────────┘
 │  - Analysis │  └──────────┘
 │  - History  │
 └─────────────┘
@@ -281,7 +277,7 @@ npm run dev
 ### 텍스트 하이라이트
 
 - 정규화된 텍스트 매칭 (공백 제거, 소문자 변환)
-- 원본 텍스트 인덱스 매핑으로 정확한 위치 표시
+- 원본 텍스트 인덱스 매핑으로 위치 표시
 - 위험도별 색상 구분 (RED/ORANGE/YELLOW)
 - 클릭 시 해당 조항 상세 정보 표시
 - Pulse 애니메이션으로 활성 조항 강조
@@ -290,7 +286,7 @@ npm run dev
 
 1. 프론트엔드에서 마스킹된 텍스트를 백엔드로 전송
 2. 백엔드가 n8n 웹훅으로 분석 요청
-3. n8n이 Gemini AI에 분석 의뢰
+3. n8n이 GPT-4 Turbo로 위험 조항을 찾고, 다시 쉬운 해석과 요약을 생성
 4. 구조화된 JSON 결과를 반환
 5. 백엔드가 결과를 데이터베이스에 저장
 6. 프론트엔드가 하이라이트 뷰어로 표시
@@ -321,8 +317,8 @@ npm run dev
 
 | Method | Endpoint | 설명 | 인증 필요 |
 |--------|----------|------|----------|
-| POST | /api/analysis | 계약서 분석 요청 | O |
-| GET | /api/analysis/history | 분석 이력 조회 | O |
+| POST | /api/analysis/analyze-n8n | 계약서 분석 요청 | O |
+| GET | /api/analysis | 분석 이력 조회 | O |
 | GET | /api/analysis/:id | 특정 분석 결과 조회 | O |
 | DELETE | /api/analysis/:id | 분석 결과 삭제 | O |
 
@@ -330,16 +326,16 @@ npm run dev
 
 | Method | Endpoint | 설명 | 인증 필요 |
 |--------|----------|------|----------|
-| GET | /api/user/profile | 프로필 조회 | O |
-| PUT | /api/user/profile | 프로필 수정 | O |
-| PUT | /api/user/password | 비밀번호 변경 | O |
-| DELETE | /api/user/account | 계정 삭제 | O |
+| PUT | /api/users/profile | 프로필 수정 | O |
+| GET | /api/users/remaining-checks | 남은 분석 횟수 조회 | O |
+| POST | /api/auth/change-password | 비밀번호 변경 | O |
+| DELETE | /api/users/account | 계정 삭제 | O |
 
 ### 관리자 API
 
 | Method | Endpoint | 설명 | 인증 필요 |
 |--------|----------|------|----------|
-| GET | /api/admin/dashboard | 대시보드 통계 | O (Admin) |
+| GET | /api/admin/stats | 대시보드 통계 | O (Admin) |
 | GET | /api/admin/users | 사용자 목록 조회 | O (Admin) |
 
 ---
@@ -351,13 +347,14 @@ npm run dev
 CREATE TABLE users (
   id VARCHAR(36) PRIMARY KEY,
   email VARCHAR(255) UNIQUE NOT NULL,
-  password VARCHAR(255) NOT NULL,
+  password_hash VARCHAR(255),
   name VARCHAR(100) NOT NULL,
-  role ENUM('user', 'admin') DEFAULT 'user',
+  provider VARCHAR(20) NOT NULL DEFAULT 'email',
+  role VARCHAR(20) NOT NULL DEFAULT 'user',
   remaining_checks_today INT DEFAULT 5,
   last_check_date DATE,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
@@ -368,8 +365,9 @@ CREATE TABLE analysis_history (
   user_id VARCHAR(36) NOT NULL,
   file_name VARCHAR(255),
   masked_text TEXT,
-  analysis_result JSON,
-  risk_level ENUM('LOW', 'MEDIUM', 'HIGH') DEFAULT 'LOW',
+  title VARCHAR(500),
+  analysis_result JSONB,
+  risk_level VARCHAR(20) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );

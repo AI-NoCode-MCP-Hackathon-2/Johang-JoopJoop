@@ -34,7 +34,7 @@ const ServiceIntroSection: React.FC = () => {
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-3">위험 조항 자동 탐지</h3>
                 <p className="text-slate-600 leading-relaxed text-sm">
-                  계약서 내 불공정하거나 법적 문제가 있는 조항을 AI가 자동으로 찾아내어 빨강, 주황, 노랑으로 직관적으로 표시합니다.
+                  계약서에서 불리하거나 위험할 수 있는 조항을 AI가 자동으로 찾아내어 빨강, 주황, 노랑으로 직관적으로 표시합니다.
                 </p>
               </div>
             </Reveal>
@@ -46,7 +46,7 @@ const ServiceIntroSection: React.FC = () => {
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-3">쉬운 AI 해설 & 요약</h3>
                 <p className="text-slate-600 leading-relaxed text-sm">
-                  "귀책사유", "포괄임금" 같은 어려운 말 대신, 누구나 이해할 수 있는 쉬운 설명과 3줄 핵심 요약을 제공합니다.
+                  "귀책사유", "포괄임금" 같은 어려운 말 대신, 누구나 이해할 수 있는 쉬운 설명과 요약을 제공합니다.
                 </p>
               </div>
             </Reveal>
@@ -56,9 +56,9 @@ const ServiceIntroSection: React.FC = () => {
                 <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center mb-6">
                   <Gavel className="w-6 h-6 text-orange-600" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">실제 판례·사례 기반</h3>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">판례·사례 예시</h3>
                 <p className="text-slate-600 leading-relaxed text-sm">
-                  단순한 추측이 아닙니다. 관련된 실제 법적 판례와 유사 사례를 함께 제시하여 판단의 근거를 명확히 합니다.
+                  근로계약에서 자주 문제가 되는 상황을 예시로 함께 보여 줍니다. 조항별 판례 검색은 아직 제공하지 않습니다.
                 </p>
               </div>
             </Reveal>
@@ -131,7 +131,7 @@ const ServiceIntroSection: React.FC = () => {
               </div>
               <p className="text-slate-400 max-w-md text-sm md:text-base">
                 기존의 단순 텍스트 뷰어와는 다릅니다. <br/>
-                법률 AI 기술로 당신의 권리를 확실하게 지켜드립니다.
+                서명하기 전에 살펴볼 조항을 AI가 짚어 드립니다.
               </p>
             </div>
           </Reveal>
@@ -140,8 +140,8 @@ const ServiceIntroSection: React.FC = () => {
             {[
               { icon: Zap, title: "위험도 색상 표시", desc: "Red, Orange, Yellow로 직관적인 위험 수준 확인" },
               { icon: CheckCircle2, title: "쉬운 우리말 해설", desc: "법알못도 1분이면 이해하는 쉽고 친절한 설명" },
-              { icon: FileText, title: "실제 판례 연동", desc: "데이터에 기반한 정확하고 신뢰할 수 있는 분석" },
-              { icon: UserCheck, title: "전문가 연결", desc: "심각한 문제는 검증된 노무사/변호사와 상담 가능" }
+              { icon: FileText, title: "조항별 요약", desc: "핵심 내용을 짧게 정리해 확인" },
+              { icon: UserCheck, title: "상담 기관 안내", desc: "고용노동부 상담센터 등 도움받을 곳 안내" }
             ].map((feature, idx) => (
               <Reveal key={idx} delay={idx * 100}>
                 <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 p-6 rounded-2xl hover:bg-slate-800 transition-colors">

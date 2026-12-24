@@ -87,7 +87,7 @@ const MockContractCard: React.FC<MockContractCardProps> = ({ showTooltips = fals
 
           {/* Summary Bullets */}
           <div className="bg-white rounded-xl border border-slate-100 p-4 shadow-sm">
-            <div className="text-[10px] uppercase font-bold text-slate-400 mb-2">3줄 요약</div>
+            <div className="text-[10px] uppercase font-bold text-slate-400 mb-2">요약</div>
             <ul className="space-y-2">
               {clause.summaryBullets.map((bullet, i) => (
                 <li key={i} className="flex items-start gap-2 text-xs text-slate-600">

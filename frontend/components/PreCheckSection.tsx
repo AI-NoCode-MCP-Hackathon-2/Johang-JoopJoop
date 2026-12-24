@@ -672,7 +672,7 @@ const PreCheckSection: React.FC<PreCheckSectionProps> = ({ onNavigate }) => {
                                  "퇴사 시 후임자를 구하지 못하면 급여를 지급하지 않는다"
                                </p>
                                <div className="bg-red-500/10 rounded px-2 py-1 text-[10px] text-red-300 inline-block font-medium">
-                                 근로기준법 제20조 위반 소지
+                                 임금을 받지 못할 수 있는 조항
                                </div>
                              </div>
                           </div>
@@ -681,7 +681,7 @@ const PreCheckSection: React.FC<PreCheckSectionProps> = ({ onNavigate }) => {
                           <div className="flex items-start gap-3">
                              <CheckCircle2 className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
                              <div>
-                               <h4 className="text-sm font-bold text-teal-200 mb-1">3줄 요약</h4>
+                               <h4 className="text-sm font-bold text-teal-200 mb-1">요약</h4>
                                <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside">
                                  <li>수습 기간 급여는 90%로 적법합니다.</li>
                                  <li>퇴직금 조항이 명시되어 있습니다.</li>

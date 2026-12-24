@@ -11,11 +11,11 @@ const PrivacySection: React.FC = () => {
             <ShieldCheck className="w-8 h-8 text-teal-600" />
           </div>
           <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-900 mb-4">
-            개인정보는 절대 저장되지 않습니다.
+            개인정보를 가린 뒤 분석합니다.
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto mb-12 leading-relaxed">
             계약서에는 주민등록번호, 주소 등 민감한 정보가 포함되어 있죠. <br className="hidden md:block" />
-            조항줍줍은 업로드 즉시 개인정보를 마스킹하며, 분석 후 원본 데이터는 즉시 파기됩니다.
+            조항줍줍은 분석 전에 개인정보를 자동으로 가리고, 가린 텍스트만 서버로 보냅니다.
           </p>
         </Reveal>
 
@@ -38,8 +38,8 @@ const PrivacySection: React.FC = () => {
                 <Lock className="w-5 h-5 text-slate-600" />
               </div>
               <div>
-                <div className="font-bold text-slate-900 text-sm">즉시 데이터 파기</div>
-                <div className="text-xs text-slate-500">분석 종료 후 서버에서 영구 삭제</div>
+                <div className="font-bold text-slate-900 text-sm">분석 이력 삭제</div>
+                <div className="text-xs text-slate-500">마이페이지에서 직접 삭제</div>
               </div>
             </div>
           </Reveal>
